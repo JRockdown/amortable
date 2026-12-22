@@ -655,8 +655,8 @@
       drawFlowBars($("#invBars"),chartS); drawCum($("#invArea"),cum);
       lastRedraw=function(){ if($("#invBars")){drawFlowBars($("#invBars"),chartS);drawCum($("#invArea"),cum);} };
 
-      /* on Solve/Analyze, replace formulas & the unknown with their resolved values */
-      if(commit){ invData.forEach(function(r,i){ if(r.kind!=="rate") r.mag=magStr(lin[i].c+lin[i].k*xv); });
+      /* on Solve/Analyze, fill in the unknown X only; formulas like 0.2 x OEC stay as typed and solve behind the scenes */
+      if(commit){ invData.forEach(function(r,i){ if(r.kind!=="rate" && /^\s*x\s*$/i.test(""+r.mag)) r.mag=magStr(lin[i].c+lin[i].k*xv); });
         if(termIdx>=0 && solvedN!=null) invData[termIdx].n=""+solvedN;
         if(rateUnknown) $("#invRate").value=(""+(Math.round(annual*100000)/1000)); buildInv(); }
       setStale(false);
